@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  wiremock-record:
+    image: wiremock/wiremock:latest
+    container_name: rebatedor-wiremock-record
+    ports:
+      - "8080:8080"
+    volumes:
+      # Mount mappings directory to persist recorded stubs
+      - ./wiremock/mappings:/home/wiremock/mappings
+      # Mount __files directory for response bodies
+      - ./wiremock/__files:/home/wiremock/__files
+      # Mount logs directory to save logs externally
+      - ./wiremock/logs:/var/log/wiremock
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        /docker-entrypoint.sh --verbose --global-response-templating --enable-browser-proxying --record-mappings --proxy-all=https://jsonplaceholder.typicode.com 2>&1 | tee /var/log/wiremock/wiremock-record.log
+    logging:
+      driver: "local"
+      options:
+        max-size: "10m"
+        max-file: "5"
+        compress: "false"
+    networks:
+      - rebatedor-network
+    restart: unless-stopped
+
+networks:
+  rebatedor-network:
+    driver: bridge

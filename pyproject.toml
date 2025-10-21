@@ -1,0 +1,23 @@
+[tool.poetry]
+name = "api-test-framework"
+version = "0.1.0"
+description = "RestAssured-style API testing framework with automatic test generation from WireMock"
+authors = ["Groove Tech"]
+readme = "README.md"
+packages = [{include = "api_test_framework.py"}, {include = "test_generator.py"}]
+
+[tool.poetry.dependencies]
+python = "^3.8"
+requests = "^2.31.0"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^7.4.0"
+allure-pytest = "^2.15.0"
+
+[tool.poetry.scripts]
+generate-tests = "test_generator:main"
+auto-generate-tests = "auto_test_generator:main"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
